@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site.js';
+
+const { title = `${site.name} | Hack. Learn. Secure.`, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/og-image.png', site.url).href;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#000000" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="859Cyber logo: Hack. Learn. Secure." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {site.announcement && (
+      <a class="announce" href={site.announcement.url} rel="noopener">
+        New on YouTube: <strong>{site.announcement.title}</strong> · <u>Watch now</u> →
+      </a>
+    )}
+
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Main">
+        <a class="nav-logo" href="/" aria-label="859Cyber home">
+          <img src="/brand/859cyber-lockup-horizontal.svg" alt="859Cyber" width="120" height="44" />
+        </a>
+        <div class="nav-links">
+          <a href="/#what">What we do</a>
+          <a href="/#why">Why</a>
+          <a href="/#about">About</a>
+          <a class="btn btn-orange" href={site.links.youtube} rel="noopener">Watch on YouTube ›</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer wrap">
+        <span class="footer-brand">
+          <img src="/brand/859cyber-mark.svg" alt="" width="29" height="36" />
+          © {year} 859Cyber · Veteran-owned and operated
+        </span>
+        <ul class="footer-links">
+          <li><a href={site.links.youtube} rel="noopener">YouTube</a></li>
+          <li><a href={site.links.instagram} rel="noopener">Instagram</a></li>
+          <li><a href={site.links.tiktok} rel="noopener">TikTok</a></li>
+          <li><a href={site.links.linkedin} rel="noopener">LinkedIn</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

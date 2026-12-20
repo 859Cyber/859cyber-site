@@ -1,0 +1,13 @@
+<div class="hero-globe">
+  <div class="globe-wrap" data-globe>
+    <canvas role="img" aria-label="Spinning globe with simulated attack paths arcing between cities toward Northern Kentucky"></canvas>
+  </div>
+  <p class="globe-note">Simulated activity, not live data · drag to spin</p>
+</div>
+
+<script>
+  import { startGlobe } from '../scripts/globe.js';
+  const wrap = document.querySelector('[data-globe]');
+  const canvas = wrap?.querySelector('canvas');
+  if (wrap && canvas) startGlobe(wrap, canvas);
+</script>

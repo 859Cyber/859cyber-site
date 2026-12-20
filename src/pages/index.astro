@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Globe from '../components/Globe.astro';
+import { site, topics, pillars, values } from '../data/site.js';
+---
+<Base>
+  <section class="topics" aria-labelledby="topics-title">
+    <div class="wrap">
+      <h2 id="topics-title" class="topics-title">What we cover</h2>
+      <ul>
+        {topics.map((t) => <li class="tag">{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <div class="hero-band">
+    <svg class="trace trace-tr" width="320" height="200" viewBox="0 0 320 200" aria-hidden="true"><path d="M320 20 250 90H120M320 60 270 110v60M300 0 230 70" fill="none" stroke="#00FAFC" stroke-width="1.5"></path><circle cx="120" cy="90" r="5" fill="none" stroke="#00FAFC" stroke-width="1.5"></circle><circle cx="270" cy="170" r="5" fill="none" stroke="#00FAFC" stroke-width="1.5"></circle><circle cx="200" cy="90" r="5" fill="none" stroke="#FE7002" stroke-width="1.5"></circle></svg>
+    <svg class="trace trace-bl" width="260" height="160" viewBox="0 0 260 160" aria-hidden="true"><path d="M0 150 60 90h150M0 120l40-40M0 60h70" fill="none" stroke="#00FAFC" stroke-width="1.5"></path><circle cx="210" cy="90" r="5" fill="none" stroke="#00FAFC" stroke-width="1.5"></circle><circle cx="70" cy="60" r="5" fill="none" stroke="#FE7002" stroke-width="1.5"></circle><circle cx="40" cy="80" r="5" fill="none" stroke="#00FAFC" stroke-width="1.5"></circle></svg>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="whoami" aria-hidden="true"><span>|</span> $ whoami<br />&nbsp;&nbsp;859Cyber</div>
+        <p class="label">Cybersecurity education · Veteran-owned · Northern Kentucky</p>
+        <h1 id="hero-title">Hack. Learn. <span>Secure.</span></h1>
+        <p class="hero-lede">859Cyber breaks down how real attacks work and how to stop them, in plain English, for everyone from first-timers to the people defending networks.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-orange" href={site.links.youtube} rel="noopener">Watch on YouTube ›</a>
+          <a class="btn btn-outline" href="#why">Why we started</a>
+        </div>
+      </div>
+      <Globe />
+    </section>
+  </div>
+
+  <section id="what" class="section wrap" aria-labelledby="what-title">
+    <p class="label">What we do</p>
+    <h2 id="what-title" class="h2">Security, explained from the evidence up.</h2>
+    <ul class="pillars">
+      {pillars.map((p) => (
+        <li class="pillar">
+          <span class="pillar-n" aria-hidden="true">{p.n}</span>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div id="why" class="why-band">
+    <section class="why section wrap" aria-labelledby="why-title">
+      <div class="why-head">
+        <p class="label">Why we're doing this</p>
+        <h2 id="why-title" class="h2">The fixes aren't secret. They're just buried.</h2>
+      </div>
+      <div class="why-body">
+        <p>Most people only think about security after something goes wrong: a drained account, a locked-up laptop, an email from "the boss" that wasn't. The fixes usually aren't complicated. They're just hidden under jargon, vendor pitches and headlines built to scare you.</p>
+        <p>859Cyber exists to dig them out and make them make sense, for the person just getting started and for the people already doing the work.</p>
+        {/* TODO(launch checklist row 6): founder's own "why" line goes here as a third paragraph. */}
+        <ul class="values">
+          {values.map((v) => (
+            <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="#FE7002" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{v}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <section id="about" class="about section wrap" aria-labelledby="about-title">
+    <div class="about-copy">
+      <p class="label">Who we are · Built in the 859</p>
+      <h2 id="about-title" class="h2">Two brothers. Two veterans. One mission.</h2>
+      <p>859Cyber was started by two brothers from Northern Kentucky: Lane, an Army veteran, and Matt, a Navy veteran. We both work in cybersecurity and AI, and we built 859Cyber together to share what we've learned along the way.</p>
+      <p class="badge"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.4.4-3.3 2.9 1 4.4L8 11l-4 2.3 1-4.4L1.7 6l4.4-.4z" fill="#FE7002"></path></svg>Veteran-owned and operated</p>
+    </div>
+    <div class="about-art">
+      {/* TODO(launch checklist row 8): swap for a photo of both founders if you choose one. */}
+      <img src="/brand/859cyber-mark.svg" alt="859Cyber shield logo" width="250" height="316" />
+    </div>
+  </section>
+
+  <section class="join-wrap wrap" aria-labelledby="join-title">
+    <div class="join">
+      <div class="join-copy">
+        <h2 id="join-title">Come learn with us.</h2>
+        <p>New episodes on YouTube, plus Instagram, TikTok and LinkedIn.</p>
+      </div>
+      <div class="join-ctas">
+        <a class="btn btn-orange" href={site.links.youtube} rel="noopener">Subscribe on YouTube ›</a>
+        <a class="btn btn-outline" href={site.links.allLinks} rel="noopener">All our links ›</a>
+      </div>
+    </div>
+  </section>
+</Base>
