@@ -1,6 +1,6 @@
 # 859cyber.com
 
-The 859Cyber website: one static homepage, a privacy page and a 404, built with [Astro](https://astro.build) and hosted on Cloudflare Pages. No server, no database, no forms, no tracking.
+The 859Cyber website: one static homepage, a privacy page and a 404, built with [Astro](https://astro.build) and hosted on Cloudflare Workers (static assets). No server, no database, no forms, no tracking.
 
 ## Run it locally
 
@@ -25,16 +25,20 @@ npm run preview   # serves dist/ the way Cloudflare will
 | The globe | `src/scripts/globe.js` (land map in `land.js`) |
 | Privacy page | `src/pages/privacy.astro` |
 | Security headers | `public/_headers` |
+| Cloudflare deploy settings | `wrangler.jsonc` |
 | Security contact | `public/.well-known/security.txt` (renew `Expires` every year) |
 | Logos and icons | `public/brand/`, `public/favicon.*`, `public/og-image.png` |
 
-## Deploy on Cloudflare Pages
+## Deploy (Cloudflare Workers)
 
-1. Push this folder to the GitHub repo.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-3. Framework preset **Astro**, build command `npm run build`, output directory `dist`.
-4. Every push to `main` deploys; every pull request gets its own preview link.
-5. Custom domain (launch day only): add `859cyber.com` and `www.859cyber.com` in the project's Custom domains tab. Add only the records Pages asks for. Don't touch MX, SPF, DKIM or DMARC.
+Already connected: every push to `main` builds and deploys; every other branch gets its own preview link.
+
+- Project: `859cyber-site` in the Cloudflare account that holds 859cyber.com.
+- Build command `npm run build`, deploy command `npx wrangler deploy`, build variable `NODE_VERSION` = `22`.
+- `wrangler.jsonc` tells Workers to serve `dist/` and to use `404.html` for missing pages.
+- Preview address: https://859cyber-site.lane-aylor.workers.dev/
+- Custom domain (launch day only): project → Settings → Domains & Routes → add `859cyber.com` and `www.859cyber.com`. Cloudflare adds the DNS records itself. Don't touch MX, SPF, DKIM or DMARC.
+- Roll back a bad deploy: project → Deployments → pick the last good version → Rollback.
 
 ## Security notes
 
