@@ -1,0 +1,31 @@
+---
+import BuyButton from './BuyButton.astro';
+const { guide, series, wide = false, full = false, primer = false } = Astro.props;
+---
+<article class:list={['guide', { 'guide-wide': wide, 'guide-full': full, 'guide-primer': primer }]} id={guide.id} aria-labelledby={`${guide.id}-title`}>
+  <div class="guide-cover">
+    <p class="guide-series"><span>859Cyber Field Guide</span>{series}</p>
+    <h3 class="guide-title" id={`${guide.id}-title`}>{guide.title}</h3>
+    <p class="guide-for">{guide.for}</p>
+    <div class="guide-foot">
+      {guide.price && <span class="guide-price">{guide.price}</span>}
+      <BuyButton url={guide.buyUrl} title={guide.title} />
+    </div>
+  </div>
+
+  {guide.modules && (
+    <div class="modules">
+      <p class="modules-intro">{guide.modules.intro}</p>
+      <ol class="module-list">
+        {guide.modules.items.map((m) => (
+          <li class="module" id={m.id}>
+            <span class="module-n">Module {m.n}</span>
+            <span class="module-title">{m.title}</span>
+            {m.price && <span class="guide-price">{m.price}</span>}
+            <BuyButton url={m.buyUrl} title={`Module ${m.n}: ${m.title}`} label="Get it" small />
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+</article>

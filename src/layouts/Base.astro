@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site.js';
+import { guidesPage } from '../data/guides.js';
 
-const { title = `${site.name} | Hack. Learn. Secure.`, description = site.description } = Astro.props;
+const { title = `${site.name} | Hack. Learn. Secure.`, description = site.description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
 const year = new Date().getFullYear();
@@ -23,6 +24,7 @@ const orgData = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#000000" />
 
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -61,6 +63,7 @@ const orgData = {
           <a href="/#what">What we do</a>
           <a href="/#why">Why</a>
           <a href="/#about">About</a>
+          {guidesPage.live && <a href="/field-guides/">Field Guides</a>}
           <a class="btn btn-orange" href={site.links.youtube} rel="noopener">Watch on YouTube ›</a>
         </div>
       </nav>
