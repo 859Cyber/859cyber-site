@@ -52,3 +52,12 @@ Already connected: every push to `main` builds and deploys; every other branch g
 - Why section: the founder's own line (marked TODO in `index.astro`).
 - Who we are: the shield logo stands in until there's a founders' photo (marked TODO).
 - Create `info@` and `security@` aliases in Proton; the privacy page and `security.txt` point to them.
+
+## Field Guides page (`/field-guides/`)
+
+Everything on the page comes from `src/data/guides.js`: titles, blurbs, prices and store links.
+
+- **Hidden until launch.** With `live: false` the page builds and works, but it has no nav link, isn't in the sitemap, and tells search engines not to index it.
+- **Store links.** Put each guide's store URL in its `buyUrl`. Until one is set, its "Get the guide" button shows but does nothing.
+- **Going live.** Set `live: true`. The build fails and names the guides that still have no `buyUrl`, so a dead button can't ship.
+- The topographic background is `public/brand/topo.svg`, made by `tools/make_topo.py`.

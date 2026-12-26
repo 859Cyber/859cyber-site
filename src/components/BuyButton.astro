@@ -1,0 +1,11 @@
+---
+// "Get the guide" button. Until a store link is set (buyUrl: null) it shows the same
+// button, but as a non-clickable placeholder, so the page can be previewed as if ready.
+const { url, label = 'Get the guide', title, small = false } = Astro.props;
+const cls = `btn btn-orange buy${small ? ' buy-sm' : ''}`;
+---
+{url ? (
+  <a class={cls} href={url} rel="noopener" aria-label={`${label}: ${title}`}>{label} ›</a>
+) : (
+  <span class={`${cls} buy-pending`} aria-disabled="true" title="Store link coming soon">{label} ›</span>
+)}
