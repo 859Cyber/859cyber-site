@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import GuideCard from './GuideCard.astro';
+import { guidesPage, sections, fundamentals, startHere, missingBuyLinks } from '../data/guides.js';
+import Book3D from './Book3D.astro';
+
+// book3d: interactive 3D books on every card plus a turning hero book. Without it, the flat cards.
+const { book3d = false } = Astro.props;
+
+// Launch check: a live page can't ship with placeholder buttons.
+if (guidesPage.live) {
+  const missing = missingBuyLinks();
+  if (missing.length) {
+    throw new Error(`Field Guides page is set to live, but these have no buyUrl yet: ${missing.join(', ')}`);
+  }
+}
+---
+<Base
+  title="Field Guides | 859Cyber"
+  description="The No-Sweat Cybersecurity Field Guide: practical, plain-English guides for small IT and security teams, from incident response to career roadmaps."
+  noindex={!guidesPage.live}
+>
+  <section class="fg-hero-band" aria-labelledby="fg-title">
+    <div class:list={['wrap', { 'fg3-hero': book3d }]}>
+    <div class="fg-hero">
+      <p class="label">859Cyber Field Guides</p>
+      <h1 id="fg-title">{guidesPage.title}</h1>
+      <p class="fg-lede">{guidesPage.lede}</p>
+      <ul class="fg-marks" aria-label="What every guide has">
+        <li>Plain English</li>
+        <li>Fictional lab examples</li>
+        <li>Built for small teams</li>
+      </ul>
+    </div>
+    {book3d && (
+      <div class="fg3-feature">
+        <Book3D slug="core" size="lg" autospin />
+        <p class="fg3-hint">Drag to turn · tap to flip</p>
+      </div>
+    )}
+    </div>
+  </section>
+
+  <section class="wrap fg-start" aria-labelledby="start-title">
+    <h2 class="fg-h2" id="start-title">Not sure where to start?</h2>
+    <ul class="start-list">
+      {startHere.map((s) => (
+        <li><a href={`#${s.to}`}><span class="start-who">{s.who}</span><span class="start-pick">{s.pick} ›</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  {sections.map((sec) => (
+    <section class="wrap fg-section" id={sec.id} aria-labelledby={`${sec.id}-h`}>
+      <div class="fg-section-head">
+        <p class="label">{sec.label}</p>
+        <h2 class="fg-h2" id={`${sec.id}-h`}>{sec.blurb}</h2>
+      </div>
+      <div class="guide-grid">
+        {sec.guides.map((g) => (
+          <GuideCard guide={g} series={sec.label} wide={!!g.modules} full={!g.modules && sec.guides.length === 2 && sec.guides.some((x) => x.modules)} book3d={book3d} />
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="fg-fund-band" id={fundamentals.id} aria-labelledby="fund-h">
+    <div class="wrap fg-section">
+      <div class="fg-section-head">
+        <p class="label">{fundamentals.label}</p>
+        <h2 class="fg-h2" id="fund-h">{fundamentals.blurb}</h2>
+      </div>
+      <div class="guide-grid guide-grid-primers">
+        {fundamentals.guides.map((g) => <GuideCard guide={g} series="Fundamentals primer" primer book3d={book3d} />)}
+      </div>
+    </div>
+  </section>
+</Base>

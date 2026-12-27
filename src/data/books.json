@@ -1,0 +1,478 @@
+{
+  "groups": [
+    "Incident Response",
+    "Defend and Improve",
+    "Plan and Grow",
+    "859Cyber Fundamentals"
+  ],
+  "books": [
+    {
+      "slug": "core",
+      "title": "The No-Sweat Cybersecurity Field Guide: Core Edition",
+      "spineTitle": "Core Edition",
+      "subtitle": "Know the environment. Read the evidence. Work the incident as a team. Recover on purpose.",
+      "series": "The No-Sweat Cybersecurity Field Guide",
+      "group": "Incident Response",
+      "groupOrder": 1,
+      "shelfOrder": 1,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.75
+      },
+      "textures": {
+        "front": "textures/core_front.png",
+        "back": "textures/core_back.png",
+        "spine": "textures/core_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          225,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#d84810",
+        "background": "#1a2225"
+      }
+    },
+    {
+      "slug": "ai",
+      "title": "The No-Sweat Cybersecurity Field Guide: AI Edition",
+      "spineTitle": "AI Edition",
+      "subtitle": "When the AI is the incident, and when the AI is on your team.",
+      "series": "The No-Sweat Cybersecurity Field Guide",
+      "group": "Incident Response",
+      "groupOrder": 2,
+      "shelfOrder": 2,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.67
+      },
+      "textures": {
+        "front": "textures/ai_front.png",
+        "back": "textures/ai_back.png",
+        "spine": "textures/ai_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          201,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#2a6a8e",
+        "background": "#1a2225"
+      }
+    },
+    {
+      "slug": "blue",
+      "title": "Blue Team",
+      "spineTitle": "Blue Team",
+      "subtitle": "Day-to-day defense between incidents: know what you have, harden it, see it, detect, triage, hunt and get better every month.",
+      "series": "The No-Sweat Cybersecurity Field Guide",
+      "group": "Defend and Improve",
+      "groupOrder": 1,
+      "shelfOrder": 3,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.542
+      },
+      "textures": {
+        "front": "textures/blue_front.png",
+        "back": "textures/blue_back.png",
+        "spine": "textures/blue_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          163,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#2f5fb3",
+        "background": "#141b2b"
+      }
+    },
+    {
+      "slug": "purple",
+      "title": "Purple Team",
+      "spineTitle": "Purple Team",
+      "subtitle": "Test your detections on purpose: run a known attack technique in the LAB, watch what your defenses see and fix the gaps together.",
+      "series": "The No-Sweat Cybersecurity Field Guide",
+      "group": "Defend and Improve",
+      "groupOrder": 2,
+      "shelfOrder": 4,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.622
+      },
+      "textures": {
+        "front": "textures/purple_front.png",
+        "back": "textures/purple_back.png",
+        "spine": "textures/purple_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          187,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#6b3fa0",
+        "background": "#1c1429"
+      }
+    },
+    {
+      "slug": "vuln",
+      "title": "Vulnerability Management",
+      "spineTitle": "Vulnerability Management",
+      "subtitle": "Find what's weak, fix what attackers will use first and prove it's fixed. A small team's guide to the backlog that never ends.",
+      "series": "The No-Sweat Cybersecurity Field Guide",
+      "group": "Defend and Improve",
+      "groupOrder": 3,
+      "shelfOrder": 5,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.638
+      },
+      "textures": {
+        "front": "textures/vuln_front.png",
+        "back": "textures/vuln_back.png",
+        "spine": "textures/vuln_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          191,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#b3531c",
+        "background": "#23160d"
+      }
+    },
+    {
+      "slug": "df",
+      "title": "Digital Forensics",
+      "spineTitle": "Digital Forensics",
+      "subtitle": "Preserve it, collect it, prove what happened and write it so someone else can trust it. A small team's guide to evidence that holds up.",
+      "series": "The No-Sweat Cybersecurity Field Guide",
+      "group": "Defend and Improve",
+      "groupOrder": 4,
+      "shelfOrder": 6,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.654
+      },
+      "textures": {
+        "front": "textures/df_front.png",
+        "back": "textures/df_back.png",
+        "spine": "textures/df_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          196,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#606e23",
+        "background": "#191d0f"
+      }
+    },
+    {
+      "slug": "sr",
+      "title": "Security Roadmapping",
+      "spineTitle": "Security Roadmapping",
+      "subtitle": "Know where you are, decide where you need to be and build a plan your leadership will fund and your team can actually deliver.",
+      "series": "The No-Sweat Cybersecurity Field Guide",
+      "group": "Plan and Grow",
+      "groupOrder": 1,
+      "shelfOrder": 7,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.638
+      },
+      "textures": {
+        "front": "textures/sr_front.png",
+        "back": "textures/sr_back.png",
+        "spine": "textures/sr_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          191,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#1f6e78",
+        "background": "#101b1d"
+      }
+    },
+    {
+      "slug": "career",
+      "title": "Already Decided",
+      "spineTitle": "Already Decided",
+      "subtitle": "From IT to security, on purpose. For people who've worked in IT, tried the other paths and know cybersecurity is the one.",
+      "series": "The No-Sweat Cybersecurity Field Guide",
+      "group": "Plan and Grow",
+      "groupOrder": 2,
+      "shelfOrder": 8,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.478
+      },
+      "textures": {
+        "front": "textures/career_front.png",
+        "back": "textures/career_back.png",
+        "spine": "textures/career_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          143,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#0f7c7b",
+        "background": "#112120"
+      }
+    },
+    {
+      "slug": "cvss",
+      "title": "CVSS: What the Score Is (and Isn't)",
+      "spineTitle": "CVSS",
+      "subtitle": "How to read a vulnerability score, what it leaves out, and why a 9.8 isn't always first in line.",
+      "series": "859Cyber Fundamentals",
+      "group": "859Cyber Fundamentals",
+      "groupOrder": 1,
+      "shelfOrder": 9,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.478
+      },
+      "textures": {
+        "front": "textures/cvss_front.png",
+        "back": "textures/cvss_back.png",
+        "spine": "textures/cvss_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          143,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#c9a227",
+        "background": "#23201b"
+      }
+    },
+    {
+      "slug": "lingo",
+      "title": "Cybersecurity Lingo",
+      "spineTitle": "Cybersecurity Lingo",
+      "subtitle": "The words, acronyms and phrases you'll hear on day one, in plain English, with the ones people mix up.",
+      "series": "859Cyber Fundamentals",
+      "group": "859Cyber Fundamentals",
+      "groupOrder": 2,
+      "shelfOrder": 10,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.478
+      },
+      "textures": {
+        "front": "textures/lingo_front.png",
+        "back": "textures/lingo_back.png",
+        "spine": "textures/lingo_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          143,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#c9a227",
+        "background": "#23201b"
+      }
+    },
+    {
+      "slug": "advlingo",
+      "title": "Advanced Lingo",
+      "spineTitle": "Advanced Lingo",
+      "subtitle": "The vocabulary of hands-on security work: identity attacks, detection, forensics, threat intel, cloud and AI.",
+      "series": "859Cyber Fundamentals",
+      "group": "859Cyber Fundamentals",
+      "groupOrder": 3,
+      "shelfOrder": 11,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.478
+      },
+      "textures": {
+        "front": "textures/advlingo_front.png",
+        "back": "textures/advlingo_back.png",
+        "spine": "textures/advlingo_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          143,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#35eedb",
+        "background": "#071218"
+      }
+    },
+    {
+      "slug": "nist",
+      "title": "NIST",
+      "spineTitle": "NIST",
+      "subtitle": "The frameworks, publications and numbers behind \"we follow NIST,\" in plain English.",
+      "series": "859Cyber Fundamentals",
+      "group": "859Cyber Fundamentals",
+      "groupOrder": 4,
+      "shelfOrder": 12,
+      "size": {
+        "widthIn": 5.5,
+        "heightIn": 8.5,
+        "thicknessIn": 0.462
+      },
+      "textures": {
+        "front": "textures/nist_front.png",
+        "back": "textures/nist_back.png",
+        "spine": "textures/nist_spine.png",
+        "edges": "textures/page-edges.png"
+      },
+      "texturePx": {
+        "front": [
+          1650,
+          2550
+        ],
+        "back": [
+          1650,
+          2550
+        ],
+        "spine": [
+          139,
+          2550
+        ]
+      },
+      "colors": {
+        "accent": "#c9a227",
+        "background": "#23201b"
+      }
+    }
+  ]
+}

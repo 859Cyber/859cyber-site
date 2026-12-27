@@ -1,0 +1,36 @@
+---
+// A 3D book built from six CSS faces (front, back, spine, top, bottom, page edge).
+// Drag to turn it, tap or press Enter to flip it over. No 3D library.
+import '../styles/books.css';
+import books from '../data/books.json';
+
+const { slug, size = 'md', autospin = false } = Astro.props;
+const book = books.books.find((b) => b.slug === slug);
+if (!book) throw new Error(`Book3D: no book with slug "${slug}" in books.json`);
+const src = (face) => `/books/${slug}_${face}.webp`;
+const eager = size === 'lg';
+---
+<div
+  class:list={['b3d-stage', `b3d-${size}`]}
+  data-book
+  data-slug={slug}
+  data-autospin={autospin ? '' : undefined}
+  tabindex="0"
+  role="button"
+  aria-label={`${book.spineTitle}: turn the book over`}
+>
+  <div class={`b3d bt-${slug}`} data-book-body>
+    <img class="b3d-face b3d-front" src={src('front')} alt="" width="440" height="680" loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+    <img class="b3d-face b3d-back" src={src('back')} alt="" width="440" height="680" loading="lazy" decoding="async" draggable="false" />
+    <img class="b3d-face b3d-spine" src={src('spine')} alt="" width="60" height="680" loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+    <span class="b3d-face b3d-fore" aria-hidden="true"></span>
+    <span class="b3d-face b3d-top" aria-hidden="true"></span>
+    <span class="b3d-face b3d-bottom" aria-hidden="true"></span>
+  </div>
+  <span class="b3d-shadow" aria-hidden="true"></span>
+</div>
+
+<script>
+  import { initBooks } from '../scripts/books.js';
+  initBooks();
+</script>

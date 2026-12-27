@@ -61,3 +61,5 @@ Everything on the page comes from `src/data/guides.js`: titles, blurbs, prices a
 - **Store links.** Put each guide's store URL in its `buyUrl`. Until one is set, its "Get the guide" button shows but does nothing.
 - **Going live.** Set `live: true`. The build fails and names the guides that still have no `buyUrl`, so a dead button can't ship.
 - The topographic background is `public/brand/topo.svg`, made by `tools/make_topo.py`.
+- **3D books.** Each card shows the real book in 3D (three.js): drag to turn, tap or Enter to flip, arrow keys to rotate. The hero book turns on its own and pauses off screen; nothing moves on its own with reduced motion on. Without WebGL, the books fall back to a CSS version.
+- **Updating book art.** Put new cover/spine/back PNGs and `books.json` in a folder, then run `python tools/make_book_textures.py "path/to/folder"`. It writes the web images to `public/books/` and regenerates `src/styles/books.css` and `src/data/books.json`.
