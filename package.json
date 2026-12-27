@@ -15,5 +15,9 @@
     "@fontsource/space-grotesk": "^5.3.1",
     "astro": "^7.5.2",
     "three": "^0.188.0"
+  },
+  "overrides": {
+    "domutils": "^4.1.2",
+    "css-what": "^8.1.0"
   }
 }
