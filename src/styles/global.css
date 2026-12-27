@@ -202,3 +202,69 @@ a:hover { color: #fff; }
 .guide-grid-primers { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .guide-primer .guide-title { font-size: 23px; }
 .guide-primer .guide-cover { padding: 24px 22px 20px; }
+
+/* 3D books (test page: /field-guides-3d/) */
+.b3d-stage { position: relative; display: flex; align-items: center; justify-content: center; perspective: 1400px; perspective-origin: 50% 30%;
+  touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; border-radius: 8px; }
+.b3d-stage.is-dragging { cursor: grabbing; }
+.b3d-md { height: 330px; --h: 250px; }
+.b3d-sm { height: 270px; --h: 200px; }
+.b3d-lg { height: 480px; --h: 360px; }
+.b3d { --w: calc(var(--h) * var(--wr, 0.6471)); --t: calc(var(--h) * var(--tr, 0.07));
+  position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; transform: rotateX(-7deg) rotateY(28deg); }
+.b3d-face { position: absolute; left: 50%; top: 50%; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.b3d-front, .b3d-back { width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 0 3px 3px 0; }
+.b3d-front { transform: translateZ(calc(var(--t) / 2)); }
+.b3d-back { transform: rotateY(180deg) translateZ(calc(var(--t) / 2)); border-radius: 3px 0 0 3px; }
+.b3d-spine { width: var(--t); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--t) / -2); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+/* Page block: one stripe per page, darker toward the covers, with the cover board edges
+   showing. Inset 1.5px so the covers overhang it, like a real paperback. */
+.b3d-fore { width: var(--t); height: calc(var(--h) - 3px); margin: calc(var(--h) / -2 + 1.5px) 0 0 calc(var(--t) / -2);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 1.5px));
+  background:
+    linear-gradient(to right, var(--cb) 0 1.5px, transparent 1.5px calc(100% - 1.5px), var(--cb) calc(100% - 1.5px)),
+    linear-gradient(to right, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 22%, rgba(255, 255, 255, 0.07) 50%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, 0.35)),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 6%, rgba(0, 0, 0, 0) 94%, rgba(0, 0, 0, 0.22)),
+    #efe7d6 url('/books/pages_v.webp') 0 0 / 100% 100% no-repeat; }
+.b3d-top, .b3d-bottom { width: calc(var(--w) - 1.5px); height: var(--t); margin: calc(var(--t) / -2) 0 0 calc(var(--w) / -2);
+  background:
+    linear-gradient(to bottom, var(--cb) 0 1.5px, transparent 1.5px calc(100% - 1.5px), var(--cb) calc(100% - 1.5px)),
+    linear-gradient(to right, var(--cb) 0 2px, rgba(0, 0, 0, 0.35) 2px, rgba(0, 0, 0, 0) 14%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 22%, rgba(255, 255, 255, 0.06) 50%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, 0.3)),
+    #efe7d6 url('/books/pages_h.webp') 0 0 / 100% 100% no-repeat; }
+.b3d-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 1.5px)); }
+.b3d-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 - 1.5px)); filter: brightness(0.55); }
+/* WebGL books: the canvas takes over once the book's textures load; the CSS book stays as the fallback. */
+.b3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.b3d-stage.is-gl > .b3d, .b3d-stage.is-gl > .b3d-shadow { visibility: hidden; }
+/* Rounded spine and page edge, built by bookShape.js. The flat faces are the no-JS fallback. */
+.b3d-seg { position: absolute; left: 50%; top: 50%; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.b3d-seg-spine { background-color: var(--cb); background-repeat: no-repeat; }
+.b3d-seg-fore { background: #efe7d6 url('/books/pages_v.webp') 0 0 / 100% 100% no-repeat; }
+.b3d.is-curved > .b3d-spine, .b3d.is-curved > .b3d-fore { visibility: hidden; }
+.b3d.is-curved > .b3d-top, .b3d.is-curved > .b3d-bottom { background-image:
+    linear-gradient(to bottom, var(--cb) 0 1.5px, transparent 1.5px calc(100% - 1.5px), var(--cb) calc(100% - 1.5px)),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0) 22%, rgba(255, 255, 255, 0.06) 50%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, 0.3)),
+    url('/books/pages_h.webp');
+  background-size: auto, auto, 100% 100%; background-repeat: no-repeat; }
+.b3d-shadow { position: absolute; left: 50%; bottom: calc((100% - var(--h)) / 2 - 18px); width: calc(var(--h) * 0.8); height: 28px; margin-left: calc(var(--h) * -0.4);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent); pointer-events: none; }
+.b3d-stage:focus-visible { outline-offset: -4px; }
+
+/* Test-page layout */
+.fg3-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; }
+.fg3-hero .fg-hero { flex: 1 1 460px; min-width: 0; }
+.fg3-feature { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-bottom: 32px; }
+.fg3-hint { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.guide-3d { display: flex; flex-direction: column; }
+.guide-3d .b3d-stage { border-bottom: 1px solid #1d2a2d; background: radial-gradient(ellipse at 50% 45%, #0c1a1c, transparent 70%); }
+.guide-3d.guide-wide { display: grid; grid-template-columns: minmax(260px, 4fr) 4fr 5fr; }
+.guide-3d.guide-wide .b3d-stage { border-bottom: 0; border-right: 1px solid #1d2a2d; height: 100%; min-height: 330px; }
+.guide-3d.guide-full { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; }
+.guide-3d.guide-full .b3d-stage { border-bottom: 0; border-right: 1px solid #1d2a2d; }
+.guide-3d.guide-full .guide-cover { padding-right: 26px; }
+@media (max-width: 960px) {
+  .guide-3d.guide-wide, .guide-3d.guide-full { grid-template-columns: 1fr; }
+  .guide-3d.guide-wide .b3d-stage, .guide-3d.guide-full .b3d-stage { border-right: 0; border-bottom: 1px solid #1d2a2d; min-height: 0; }
+}
+@media (max-width: 760px) { .b3d-lg { height: 400px; --h: 290px; } }

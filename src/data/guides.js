@@ -22,7 +22,7 @@ export const sections = [
     blurb: 'What to do when something goes wrong, and who does it.',
     guides: [
       {
-        id: 'core',
+        id: 'core', book: 'core',
         title: 'Core Edition',
         for: 'For small IT teams and security leads who work with an outside SOC. Roles, decision gates and runbooks for when something goes wrong.',
         buyUrl: null,
@@ -39,7 +39,7 @@ export const sections = [
         },
       },
       {
-        id: 'ai',
+        id: 'ai', book: 'ai',
         title: 'AI Edition',
         for: 'For teams using AI tools. How to respond when one leaks data, gets prompt-injected or is misused, and how to prevent it.',
         buyUrl: null,
@@ -52,10 +52,10 @@ export const sections = [
     label: 'Defend and improve',
     blurb: 'Build the defenses, then prove they work.',
     guides: [
-      { id: 'blue-team', title: 'Blue Team', for: 'For defenders building logging, detections and a weekly routine from scratch.', buyUrl: null, price: null },
-      { id: 'purple-team', title: 'Purple Team', for: 'For teams who want proof their detections actually fire, using safe attack emulation.', buyUrl: null, price: null },
-      { id: 'vuln-mgmt', title: 'Vulnerability Management', for: "For IT and security staff who scan and patch. Prioritize, fix and prove it's closed.", buyUrl: null, price: null },
-      { id: 'forensics', title: 'Digital Forensics', for: 'For responders who need to collect, preserve and read evidence without spoiling it.', buyUrl: null, price: null },
+      { id: 'blue-team', book: 'blue', title: 'Blue Team', for: 'For defenders building logging, detections and a weekly routine from scratch.', buyUrl: null, price: null },
+      { id: 'purple-team', book: 'purple', title: 'Purple Team', for: 'For teams who want proof their detections actually fire, using safe attack emulation.', buyUrl: null, price: null },
+      { id: 'vuln-mgmt', book: 'vuln', title: 'Vulnerability Management', for: "For IT and security staff who scan and patch. Prioritize, fix and prove it's closed.", buyUrl: null, price: null },
+      { id: 'forensics', book: 'df', title: 'Digital Forensics', for: 'For responders who need to collect, preserve and read evidence without spoiling it.', buyUrl: null, price: null },
     ],
   },
   {
@@ -63,8 +63,8 @@ export const sections = [
     label: 'Plan and grow',
     blurb: 'For where your program, or your career, goes next.',
     guides: [
-      { id: 'roadmapping', title: 'Security Roadmapping', for: 'For security leads turning a NIST CSF assessment into a 12–18 month plan leadership will fund.', buyUrl: null, price: null },
-      { id: 'already-decided', title: 'Already Decided', for: 'For people breaking into cybersecurity or planning their next move, with role-by-role roadmaps.', buyUrl: null, price: null },
+      { id: 'roadmapping', book: 'sr', title: 'Security Roadmapping', for: 'For security leads turning a NIST CSF assessment into a 12–18 month plan leadership will fund.', buyUrl: null, price: null },
+      { id: 'already-decided', book: 'career', title: 'Already Decided', for: 'For people breaking into cybersecurity or planning their next move, with role-by-role roadmaps.', buyUrl: null, price: null },
     ],
   },
 ];
@@ -74,10 +74,10 @@ export const fundamentals = {
   label: '859Cyber Fundamentals',
   blurb: 'Short primers for beginners.',
   guides: [
-    { id: 'lingo', title: 'Cybersecurity Lingo', for: 'Everyday terms in plain English.', buyUrl: null, price: null },
-    { id: 'advanced-lingo', title: 'Advanced Lingo', for: "The deeper terms you'll hear in SOC and incident response work.", buyUrl: null, price: null },
-    { id: 'cvss', title: 'CVSS', for: 'What a vulnerability score really means.', buyUrl: null, price: null },
-    { id: 'nist', title: 'NIST', for: 'Which NIST frameworks matter and why.', buyUrl: null, price: null },
+    { id: 'lingo', book: 'lingo', title: 'Cybersecurity Lingo', for: 'Everyday terms in plain English.', buyUrl: null, price: null },
+    { id: 'advanced-lingo', book: 'advlingo', title: 'Advanced Lingo', for: "The deeper terms you'll hear in SOC and incident response work.", buyUrl: null, price: null },
+    { id: 'cvss', book: 'cvss', title: 'CVSS', for: 'What a vulnerability score really means.', buyUrl: null, price: null },
+    { id: 'nist', book: 'nist', title: 'NIST', for: 'Which NIST frameworks matter and why.', buyUrl: null, price: null },
   ],
 };
 

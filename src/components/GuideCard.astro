@@ -1,8 +1,10 @@
 ---
 import BuyButton from './BuyButton.astro';
-const { guide, series, wide = false, full = false, primer = false } = Astro.props;
+import Book3D from './Book3D.astro';
+const { guide, series, wide = false, full = false, primer = false, book3d = false } = Astro.props;
 ---
-<article class:list={['guide', { 'guide-wide': wide, 'guide-full': full, 'guide-primer': primer }]} id={guide.id} aria-labelledby={`${guide.id}-title`}>
+<article class:list={['guide', { 'guide-wide': wide, 'guide-full': full, 'guide-primer': primer, 'guide-3d': book3d && guide.book }]} id={guide.id} aria-labelledby={`${guide.id}-title`}>
+  {book3d && guide.book && <Book3D slug={guide.book} size={primer ? 'sm' : 'md'} />}
   <div class="guide-cover">
     <p class="guide-series"><span>859Cyber Field Guide</span>{series}</p>
     <h3 class="guide-title" id={`${guide.id}-title`}>{guide.title}</h3>
